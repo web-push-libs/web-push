@@ -33,7 +33,7 @@
   "homepage": "https://github.com/web-push-libs/web-push#readme",
   "dependencies": {
     "asn1js": "^4.0.0",
-    "http_ece": "1.2.1",
+    "http_ece": "^1.2.3",
     "https-proxy-agent": "^9.1.0",
     "jws": "^4.0.1"
   },
