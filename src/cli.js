@@ -75,8 +75,8 @@ const sendNotification = args => {
 
   const options = {};
 
-  if (args.ttl) {
-    options.TTL = Number(args.ttl);
+  if (args.ttl !== undefined) {
+    options.TTL = args.ttl;
   }
 
   if (args['vapid-subject'] || args['vapid-pubkey'] || args['vapid-pvtkey']) {

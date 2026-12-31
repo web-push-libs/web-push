@@ -1,5 +1,5 @@
 import assert from 'node:assert';
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { suite, test } from 'mocha';
 
 const cliPath = 'src/cli.js';
@@ -47,6 +47,16 @@ suite('Test CLI', function() {
 
     // No args should have code 1
     assert.equal(code, 1);
+  });
+
+  test('rejects a fractional TTL before rounding it to a whole second', function() {
+    const output = execFileSync(process.execPath, [
+      cliPath,
+      'send-notification',
+      '--endpoint=https://127.0.0.1:1/',
+      '--ttl=1.0000000000000001'
+    ], { encoding: 'utf8' });
+    assert.match(output, /TTL must be a non-negative safe integer/);
   });
 
   test('test send-notification only endpoint', async () => {
