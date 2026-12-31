@@ -249,6 +249,26 @@ suite('Test Generate Request Details', function() {
     });
   });
 
+  test('rejects invalid TTL values before building the request', function() {
+    const subscription = { endpoint: 'https://127.0.0.1:8080' };
+    const invalidTTLs = [
+      -1, NaN, Infinity, 1.5, 1e21, true, null,
+      '', 'invalid', '1\n', '1.0000000000000001', '9007199254740991.1'
+    ];
+    for (const TTL of invalidTTLs) {
+      assert.throws(() => generateRequestDetails(subscription, null, { TTL }),
+        /TTL/, `Expected rejection for ${String(TTL)}`);
+    }
+  });
+
+  test('keeps a zero TTL and converts numeric strings to seconds', function() {
+    const subscription = { endpoint: 'https://127.0.0.1:8080' };
+    for (const TTL of [0, '0', '60', Number.MAX_SAFE_INTEGER]) {
+      const details = generateRequestDetails(subscription, null, { TTL });
+      assert.strictEqual(details.headers.TTL, Number(TTL));
+    }
+  });
+
   test('Extra headers', function() {
     let subscription = { endpoint: 'https://127.0.0.1:8080' };
     let extraOptions = {

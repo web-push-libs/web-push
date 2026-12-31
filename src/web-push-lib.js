@@ -157,9 +157,10 @@ export class WebPushLib {
       }
 
       if (options.TTL !== undefined) {
-        timeToLive = Number(options.TTL);
-        if (timeToLive < 0) {
-          throw new Error('TTL should be a number and should be at least 0');
+        const ttl = options.TTL;
+        timeToLive = typeof ttl === 'string' && /^\d+$/.test(ttl) ? Number(ttl) : ttl;
+        if (!Number.isSafeInteger(timeToLive) || timeToLive < 0) {
+          throw new Error('TTL must be a non-negative safe integer');
         }
       }
 
